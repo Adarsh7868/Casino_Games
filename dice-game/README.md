@@ -4,7 +4,7 @@ A simple provably fair dice game. Frontend is React + Vite, backend is Node + Ex
 
 I built it to learn how casino games work under the hood: how the random number is generated, how the house edge is built into the payouts, and how a player can check that a roll wasn't rigged.
 
-![screenshot](docs/screenshots/game.png)
+![Fair Dice demo](docs/demo.gif)
 
 ## How it works
 
