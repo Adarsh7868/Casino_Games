@@ -1,0 +1,25 @@
+name: dice-game
+
+on:
+  push:
+    paths: ['dice-game/**', '.github/workflows/dice-game.yml']
+  pull_request:
+    paths: ['dice-game/**', '.github/workflows/dice-game.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dice-game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dice-game/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
